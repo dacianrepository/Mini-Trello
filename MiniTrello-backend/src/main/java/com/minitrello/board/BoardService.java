@@ -13,15 +13,14 @@ public class BoardService {
 
     private final BoardRepository repository;
 
-
     @Transactional(readOnly = true)
     public List<BoardResponse> findAll(  ){
         return  repository.findAllByOrderByCreatedAtDesc().stream().map(BoardResponse::from).toList();
     }
 
     @Transactional(readOnly = true)
-    public BoardResponse findById( Long id ) throws BoardNotFoundException{
-        return BoardResponse.from( repository.findById( id).orElseThrow( () -> new BoardNotFoundException(id)) );
+    public BoardResponse findById( Long id ) {
+        return BoardResponse.from( repository.findById( id).orElseThrow(() -> new BoardNotFoundException(id)));
     }
 
     public BoardResponse create(BoardRequest request){
