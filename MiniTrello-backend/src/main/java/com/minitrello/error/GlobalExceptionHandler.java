@@ -19,7 +19,7 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
-    privatre static final String INTERNAL_ERROR = "Internal error";
+    private static final String INTERNAL_ERROR = "Internal error";
 
     @ExceptionHandler(BoardNotFoundException.class)
     public ProblemDetail handleBoardNotFoundError( BoardNotFoundException e){
