@@ -1,15 +1,57 @@
-import { Title, Text, Button, Stack, Container } from "@mantine/core";
+import {
+  Box,
+  Title,
+  Text,
+  Group,
+  Container,
+  SimpleGrid,
+  UnstyledButton,
+} from "@mantine/core";
+
+import BoardCard from "./components/BoardCard";
 
 function App() {
-  return (
-    <Container size={500}>
-      <Stack>
-        <Title order={1}>Mini Trello</Title>
-        <Text size={16}>My Boards</Text>
+  const boards = [
+    { id: 1, name: "B1", description: "board1" },
+    { id: 2, name: "B2", description: "board2" },
+    { id: 3, name: "B3", description: "board3" },
+    { id: 4, name: "B4", description: null },
+  ];
 
-        <Button>New Board</Button>
-      </Stack>
-    </Container>
+  return (
+    <Box bg="#F3F5F8" mih="100vh" c="black">
+      <Container size="lg" py={48}>
+        <Text fw={700} size="md" mb={40}>
+          Mini Trello
+        </Text>
+
+        <Group justify="space-between" align="baseline" mb="xl">
+          <Title order={1} fz="xl" lts={-1}>
+            Your boards
+          </Title>
+          <Text c="dimmed" size="sm">
+            {boards.length} boards
+          </Text>
+        </Group>
+
+        <SimpleGrid minColWidth="220px" spacing="md" verticalSpacing="md">
+          {boards.map((board) => (
+            <BoardCard key={board.id} board={board} />
+          ))}
+
+          <UnstyledButton
+            mih={150}
+            bdrs="md"
+            bd="2px dashed #B4BCC8"
+            c="dimmed"
+            fw={500}
+            ta="center"
+          >
+            New board
+          </UnstyledButton>
+        </SimpleGrid>
+      </Container>
+    </Box>
   );
 }
 
