@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   Box,
   Title,
@@ -10,13 +11,25 @@ import {
 
 import BoardCard from "./components/BoardCard";
 
+const initialBoards = [
+  { id: 1, name: "B1", description: "board1" },
+  { id: 2, name: "B2", description: "board2" },
+  { id: 3, name: "B3", description: "board3" },
+  { id: 4, name: "B4", description: null },
+];
+
 function App() {
-  const boards = [
-    { id: 1, name: "B1", description: "board1" },
-    { id: 2, name: "B2", description: "board2" },
-    { id: 3, name: "B3", description: "board3" },
-    { id: 4, name: "B4", description: null },
-  ];
+  const [boards, setBoards] = useState(initialBoards);
+
+  const onClickNewBoard = () => {
+    setBoards((previousState) => {
+      const id =
+        previousState.length === 0
+          ? 1
+          : Math.max(...previousState.map((board) => board.id)) + 1;
+      return [...previousState, { id, name: `Board ${id}`, description: null }];
+    });
+  };
 
   return (
     <Box bg="#F3F5F8" mih="100vh" c="black">
@@ -46,6 +59,7 @@ function App() {
             c="dimmed"
             fw={500}
             ta="center"
+            onClick={onClickNewBoard}
           >
             New board
           </UnstyledButton>
