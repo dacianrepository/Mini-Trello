@@ -39,7 +39,7 @@ mini-trello/
 ├── CLAUDE.md
 ├── docker-compose.yml
 ├── MiniTrello-backend/    (Spring Boot)
-└── frontend/   (React + Vite, creat în etapa 2)
+└── MiniTrello-frontend/   (React + Vite, creat în etapa 2)
 ```
 
 ## Ritm
@@ -49,7 +49,7 @@ mini-trello/
 ## Etape
 - [x] 0. Setup — JDK 21, Node LTS, Docker, Git; PostgreSQL în Docker; proiect Spring Boot
       generat pe start.spring.io și conectat la baza de date (săpt. 1)
-- [ ] 1. Backend de bază — CRUD pentru Board: entitate JPA, repository, service, controller,
+- [x] 1. Backend de bază — CRUD pentru Board: entitate JPA, repository, service, controller,
       DTO-uri, validări, tratare globală a erorilor; testat din Postman (săpt. 1)
 - [ ] 2. React de bază — proiect Vite + Mantine, componente, stare, hooks, apeluri API;
       listare și creare de boarduri (săpt. 2)
@@ -62,7 +62,7 @@ mini-trello/
       la joburi), teste, deploy; opțional WebSocket pentru timp real (săpt. 7–8)
 
 ## Progres
-Etapa curentă: 1
+Etapa curentă: 2
 Note din sesiuni:
 - 2026-11-23 — Etapa 0 gata. Repo pe GitHub (dacianrepository/Mini-Trello), autentificare
   cu fine-grained Personal Access Token (Homebrew nu mai are pachete pentru Mac Intel, deci
@@ -71,3 +71,13 @@ Note din sesiuni:
   Rămase opțional: redenumire pachet `com.minitrello.minitrello` → `com.minitrello` și
   `BackendApplicationTests` → `MiniTrelloApplicationTests`.
   Următorul pas: Etapa 1 — entitatea JPA `Board`.
+- Etapa 1 gata: `Board` (entitate, repository, service, DTO-uri `BoardRequest`/`BoardResponse`,
+  controller CRUD cu validări) și `GlobalExceptionHandler` cu `ProblemDetail`. Pachetul a fost
+  redenumit în `com.minitrello` (cu subpachetele `board` și `error`).
+- 2026-12-17 — Etapa 2, în lucru. Proiect Vite + Mantine în `MiniTrello-frontend`.
+  Componenta `BoardCard`, lista de boarduri randată cu `map` + `key` în `SimpleGrid`.
+  Boardurile sunt în `useState` (date mock), iar placa „New board” adaugă un board nou cu
+  id = max(id) + 1 (sau 1 pentru lista goală). Designul (temă Mantine, font Schibsted Grotesk,
+  plăci colorate după id) l-a făcut Claude: stilul nu e un obiectiv de învățare aici.
+  Următorul pas: componente controlate — un formular cu nume și descriere pentru board nou.
+  Apoi: apeluri API către backend (listare și creare de boarduri).
